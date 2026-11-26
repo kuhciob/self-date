@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Self Date · побачення із собою · Project Me Club</title>
+  <meta name="description" content="40 запитань від Project Me Club, щоб трохи краще познайомитися із собою. Відповіді зберігаються лише на твоєму пристрої.">
+  <meta name="theme-color" content="#041330">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Self Date — побачення із собою ♡">
+  <meta property="og:description" content="40 запитань, щоб прислухатися до себе. Без дедлайнів і продуктивності — тільки твій час.">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="uk_UA">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Roboto+Slab:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- ?v=… — версія файлів: підняти після змін CSS/JS (див. README) -->
+  <link rel="stylesheet" href="css/base.css?v=2026112701">
+  <link rel="stylesheet" href="css/self-date.css?v=2026112701">
+</head>
+<body class="sd-page">
+  <div class="aurora" aria-hidden="true"></div>
+  <canvas id="sky" class="sky" aria-hidden="true"></canvas>
+
+  <main class="stage">
+    <!-- Вступ -->
+    <section class="view sd-intro" id="sdIntro">
+      <img class="sd-logo" src="assets/logo.png" alt="Project Me Club" width="520" height="520" decoding="async">
+
+      <p class="sd-kicker">Project Me Club · 2027</p>
+      <h1 class="sd-title">Self Date</h1>
+      <p class="sd-subtitle">побачення із собою ♡</p>
+
+      <article class="card sd-letter">
+        <p class="sd-lead">Коли востаннє в тебе був час для себе — не для роботи, побутових справ чи скролінгу телефону?</p>
+        <p>Пропонуємо сьогодні влаштувати собі маленьке побачення. Без дедлайнів, списків завдань і необхідності бути продуктивними.</p>
+        <p>Ми підготували 40 запитань, які допоможуть трохи краще познайомитися із собою, прислухатися до своїх бажань і подумати про те, чого хочеться від життя.</p>
+      </article>
+
+      <h2 class="sd-h2">Як провести це побачення?</h2>
+      <ol class="sd-steps">
+        <li>Виділи собі 30–60 хвилин.</li>
+        <li>Обери комфортне місце: улюблену кав’ярню, парк або затишний куточок удома.</li>
+        <li>Приготуй улюблений напій і вимкни сповіщення.</li>
+        <li>Обери колоду й відкрий будь-яку картку — просто відсунь обкладинку вбік.</li>
+        <li>Дай собі час подумати над запитанням. За бажанням запиши відповідь.</li>
+        <li>Переходь до наступної картки, коли відчуєш, що час.</li>
+      </ol>
+
+      <p class="sd-note">Не обов’язково відповідати на всі запитання за один раз — до карток можна повертатися протягом року. Тут немає правильних чи неправильних відповідей, і ними зовсім не обов’язково ділитися з іншими.</p>
+      <p class="sd-note sd-note--warm">Нехай цей час буде тільки твоїм ♡</p>
+
+      <p class="sd-privacy">🔒 Твої відповіді зберігаються лише в цьому браузері на цьому пристрої. Їх не бачить ніхто — навіть ми.</p>
+
+      <a class="btn btn-primary sd-start" href="#decks"><span id="sdStartLabel">Почати побачення ♡</span></a>
+    </section>
+
+    <!-- Колоди -->
+    <section class="view view-game sd-decks" id="sdDecks" hidden>
+      <div class="game-head">
+        <a class="back-btn" href="#" aria-label="Назад до вступу">←<span> Вступ</span></a>
+        <h2 class="game-title" id="sdDecksTitle" tabindex="-1">Обери колоду</h2>
+        <span class="game-head-spacer" aria-hidden="true"></span>
+      </div>
+      <p class="game-sub">Відкривай картки в будь-якому порядку. Тут немає правильних чи неправильних відповідей ♡</p>
+
+      <div class="sd-deck-list" id="sdDeckList"></div>
+
+      <section class="sd-mine" aria-labelledby="sdMineTitle">
+        <h3 class="sd-mine-title" id="sdMineTitle">Мої відповіді</h3>
+        <p class="sd-mine-summary" id="sdMineSummary"></p>
+        <p class="sd-mine-hint">Відповіді живуть лише в цьому браузері. Збережи копію, щоб не загубити їх або перенести на інший пристрій.</p>
+        <div class="sd-mine-actions">
+          <button class="btn btn-ghost sd-small-btn" id="sdExportTxt" type="button"><span>Завантажити відповіді (.txt)</span></button>
+          <button class="btn btn-ghost sd-small-btn" id="sdBackup" type="button"><span>Зберегти резервну копію</span></button>
+          <button class="btn btn-ghost sd-small-btn" id="sdRestore" type="button"><span>Відновити з копії</span></button>
+        </div>
+        <button class="link-btn sd-reset" id="sdReset" type="button">Почати все спочатку</button>
+        <input type="file" id="sdRestoreFile" accept="application/json,.json" hidden>
+      </section>
+    </section>
+
+    <!-- Колода з картками -->
+    <section class="view view-game sd-deck" id="sdDeck" hidden>
+      <div class="game-head">
+        <a class="back-btn" href="#decks" aria-label="Назад до колод">←<span> Колоди</span></a>
+        <h2 class="game-title sd-deck-title" id="sdDeckTitle" tabindex="-1"></h2>
+        <span class="game-head-spacer" aria-hidden="true"></span>
+      </div>
+      <p class="game-sub" id="sdDeckDesc"></p>
+      <p class="sd-hint" id="sdHint">Відсунь обкладинку вбік, щоб відкрити запитання ⟷</p>
+
+      <div class="sd-grid" id="sdGrid"></div>
+
+      <nav class="sd-deck-nav" aria-label="Інші колоди">
+        <a class="link-btn" id="sdPrevDeck" href="#">← попередня</a>
+        <a class="link-btn" id="sdNextDeck" href="#">наступна →</a>
+      </nav>
+    </section>
+
+    <noscript>
+      <p class="noscript">Щоб відкрити картки, увімкни, будь ласка, JavaScript у браузері ♡</p>
+    </noscript>
+  </main>
+
+  <!-- Картка з відповіддю -->
+  <div class="sd-sheet" id="sdSheet" hidden>
+    <div class="sd-sheet-backdrop" data-close></div>
+    <div class="card sd-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sdSheetQ">
+      <button class="sd-sheet-close" type="button" data-close aria-label="Закрити картку">×</button>
+      <p class="card-kicker" id="sdSheetKicker"></p>
+      <h3 class="card-title sd-sheet-q" id="sdSheetQ" tabindex="-1"></h3>
+      <div class="divider" aria-hidden="true"><span>♡</span></div>
+      <label class="visually-hidden" for="sdAnswer">Моя відповідь</label>
+      <textarea class="sd-answer" id="sdAnswer" rows="6" maxlength="5000" placeholder="Моя відповідь (за бажанням)…"></textarea>
+      <p class="sd-saved" id="sdSaved" aria-live="polite"></p>
+      <div class="sd-sheet-actions">
+        <button class="btn btn-navy" id="sdNext" type="button"><span>Наступна картка →</span></button>
+        <button class="link-btn sd-done" type="button" data-close>Закрити</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot"><p class="foot-brand">project.me.club</p></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/effects.js?v=2026112701" defer></script>
+  <script src="js/self-date.js?v=2026112701" defer></script>
+</body>
+</html>
