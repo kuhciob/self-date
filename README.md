@@ -50,6 +50,6 @@ GitHub Pages дозволяє браузерам до 10 хвилин трима
 ## Розміщення
 
 GitHub Pages: репозиторій → **Settings → Pages** → *Deploy from a branch* → `main`, `/ (root)` → Save.
-Після публікації заміни в `index.html` відносний `og:image` на повну адресу (напр. `https://<логін>.github.io/<репозиторій>/assets/og-image.png`) і додай `og:url` — тоді в Telegram посилання буде з картинкою.
+Сайт: https://kuhciob.github.io/self-date/ (`og:image` і `og:url` у `index.html` уже з повною адресою).
 
 Поки сайт не готовий для учасників — Pages можна не вмикати (або вимкнути): репозиторій існує, але сайт за посиланням недоступний.
